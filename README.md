@@ -53,29 +53,8 @@ npm run preview
 
 ---
 
-## 🔄 What Changed From the Original
 
-| Original (HTML/CSS/JS)                  | Vue 3 Version                                      |
-|-----------------------------------------|----------------------------------------------------|
-| Single `index.html` (~600 lines)        | Split into 10 focused `.vue` components            |
-| `document.querySelector` DOM manipulation | `ref`, `reactive`, `computed` reactive state     |
-| `onclick="toggleDarkMode()"` inline     | `@click` event binding, `isDarkMode` ref in App.vue|
-| Manual `classList.toggle` for nav glider| `computed` gliderStyle, `watch` activeSection      |
-| Inline `<script>` Typewriter init       | `onMounted()` lifecycle hook in HeroSection.vue    |
-| Hardcoded project cards HTML            | `v-for` loop over a `projects` array               |
-| Hardcoded skill cards HTML              | `v-for` loop over a `skills` array                 |
-| Manual form submit with DOM refs        | `v-model` bindings + `reactive` form object        |
-| AOS & Vanta init at bottom of HTML      | `onMounted()` in App.vue                           |
 
----
-
-## 🎨 Styling Approach
-
-- **`style.css`** is kept **100% intact** and loaded as a **global stylesheet** via `src/main.js`
-- No styles were scoped or modified — your original design is preserved exactly
-- Bootstrap is still loaded via CDN in `index.html` (no tree-shaking needed)
-
----
 
 ## ✅ Key Vue 3 Concepts Used
 
