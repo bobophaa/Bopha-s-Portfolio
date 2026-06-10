@@ -54,9 +54,9 @@
 <script setup>
 const socialLinks = [
   { icon: 'fa-facebook-f',     href: 'https://www.facebook.com/share/1YUdB5YySw/?mibextid=wwXIfr' },
-  { icon: 'fa-telegram-plane', href: 'https://t.me/yourusername' },
-  { icon: 'fa-linkedin-in',    href: '#' },
-  { icon: 'fa-instagram',      href: 'https://instagram.com/yourusername' },
+  { icon: 'fa-telegram-plane', href: 'https://t.me/bobophaa007' },
+  { icon: 'fa-linkedin-in',    href: 'https://www.linkedin.com/in/hing-chanbopha-0a527a38b/?skipRedirect=true' },
+  { icon: 'fa-instagram',      href: 'https://www.instagram.com/bobophaa007/?hl=en' },
 ]
 
 const services = ['Web Design', 'Web Development', 'UI/UX Design', 'Portfolio Website']

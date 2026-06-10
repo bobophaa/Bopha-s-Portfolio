@@ -48,8 +48,14 @@ const educationItems = [
     institution: 'Asia Euro University (AEU)',
   },
   {
+    title: 'Full Stack Web Development with Laravel',
+    date: 'Mar 03 - May 28 , 2026',
+    institution: 'National Incubation Center of Cambodia (NICC)',
+  },
+
+  {
     title: 'UX/UI design',
-    date: 'Aug 2025 - Present',
+    date: 'Aug 2025 - Nov 2025',
     institution: 'Online Course',
   },
   {

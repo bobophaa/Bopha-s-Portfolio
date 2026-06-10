@@ -2,9 +2,10 @@
   <header>
     <div class="top d-flex justify-content-center align-items-center">
       <p class="logo pe-4 m-0">Portfolio | Bopha</p>
-      <button class="toggle-btn" @click="$emit('toggle-dark-mode')">
-        {{ isDarkMode ? '☀️ Light Mode' : '🌙 Dark Mode' }}
-      </button>
+   <button class="toggle-btn" @click="$emit('toggle-dark-mode')">
+  <i :class="isDarkMode ? 'fa fa-sun' : 'fa fa-moon'"></i>
+  <span>{{ isDarkMode ? ' Light Mode' : ' Dark Mode' }}</span>
+</button>
     </div>
 
     <nav class="navbar navbar-expand-lg">
