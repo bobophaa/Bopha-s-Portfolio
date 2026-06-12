@@ -137,6 +137,10 @@ nav i {
   width: 100%;
 }
 
+.intro .row {
+  align-items: center;
+}
+
 .intro .title {
   margin-top: 40px;
 }
@@ -423,6 +427,13 @@ body.dark-mode .glass-radio-group {
 }
 
 
+.btn-group-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
 .btn {
   display: inline-block;
   padding: 12px 25px;
@@ -445,7 +456,7 @@ body.dark-mode .glass-radio-group {
 .btn.secondary {
   border: 2px solid var(--accent2);
   color: var(--accent2);
-  margin-left: 10px;
+  margin-left: 0;
 }
 .btn.secondary:hover {
   background: var(--accent2);
@@ -1367,9 +1378,11 @@ body.dark-mode .social-icon svg { fill: #e0e0e0; }
     width: 100%;
     padding: 0.75rem 1rem;
   }
+  /* Glider moves vertically when nav is stacked */
   .glass-glider {
     width: 100%;
     height: calc(100% / 6);
+    transform: translateY(calc(var(--active-index, 0) * 100%)) !important;
   }
   .navbar-nav {
     flex-direction: column !important;
@@ -1382,6 +1395,15 @@ body.dark-mode .social-icon svg { fill: #e0e0e0; }
   .intro {
     padding: 60px 20px;
     margin-top: 70px;
+    text-align: center;
+  }
+  .intro .sub-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .intro .tooltip-container {
+    align-self: center;
   }
   .about-content {
     width: 92%;
@@ -1402,9 +1424,21 @@ body.dark-mode .social-icon svg { fill: #e0e0e0; }
   .intro {
     padding: 40px 16px;
     margin-top: 70px;
+    text-align: center;
   }
   .intro .title {
     margin-top: 20px;
+  }
+  .intro .sub-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .intro .tooltip-container {
+    align-self: center;
+  }
+  .hero-img {
+    padding: 10px 0 20px;
   }
   .hero-img img {
     width: min(320px, 80vw);
@@ -1415,9 +1449,8 @@ body.dark-mode .social-icon svg { fill: #e0e0e0; }
     padding: 10px 18px;
     font-size: 0.9rem;
   }
-  .btn.secondary {
-    margin-left: 0;
-    margin-top: 10px;
+  .btn-group-wrap {
+    justify-content: center;
   }
 
   .skills-section {
@@ -1427,23 +1460,23 @@ body.dark-mode .social-icon svg { fill: #e0e0e0; }
   .skill-card {
     width: 100%;
     max-width: 400px;
-
-    height: 250px;
+    height: auto;
+    min-height: 180px;
     flex: 1 1 100%;
   }
 
   .projects-section {
     padding: 40px 4%;
   }
-.tag {
-  display: inline-block;
-  padding: 6px 12px;
-  font-size: 12px;
-  border-radius: 20px;
-  background: #2563eb;
-  color: white;
-  margin-bottom: 10px;
-}
+  .tag {
+    display: inline-block;
+    padding: 6px 12px;
+    font-size: 12px;
+    border-radius: 20px;
+    background: #2563eb;
+    color: white;
+    margin-bottom: 10px;
+  }
   .education {
     padding: 40px 4%;
   }
@@ -1479,13 +1512,15 @@ body.dark-mode .social-icon svg { fill: #e0e0e0; }
     margin-top: 80px;
   }
 
+  /* Tooltip: pin to left edge on small viewports */
   .tooltip-content {
-    left: 0;
-    transform: translateX(0) scale(0.8);
-    max-width: calc(100vw - 32px);
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%) scale(0.8);
+    max-width: min(340px, calc(100vw - 24px));
   }
   .tooltip-container:hover .tooltip-content {
-    transform: translateX(0) scale(1);
+    transform: translateX(-50%) scale(1);
   }
 }
 
@@ -1493,17 +1528,22 @@ body.dark-mode .social-icon svg { fill: #e0e0e0; }
 @media (max-width: 576px) {
   .top {
     padding: 8px 12px;
+    justify-content: space-between;
   }
   .logo {
     font-size: 15px;
   }
 
+  .intro {
+    padding: 30px 14px;
+    margin-top: 65px;
+  }
   .intro h1 { font-size: clamp(1.8rem, 8vw, 2.5rem); }
-  .intro h2 { font-size: clamp(1.2rem, 5vw, 1.6rem); }
+  .intro h2 { font-size: clamp(1.1rem, 5vw, 1.5rem); }
 
   .hero-img img {
-    width: min(270px, 75vw);
-    height: min(270px, 75vw);
+    width: min(260px, 75vw);
+    height: min(260px, 75vw);
   }
 
   .about-content {
@@ -1558,6 +1598,21 @@ body.dark-mode .social-icon svg { fill: #e0e0e0; }
   .text {
     font-size: 15px;
     margin-right: 8px;
+  }
+
+  /* Tooltip: always center on very small screens */
+  .tooltip-content {
+    position: fixed;
+    left: 50% !important;
+    top: auto !important;
+    bottom: 20px;
+    transform: translateX(-50%) scale(0.9) !important;
+    width: calc(100vw - 32px);
+    max-width: 340px;
+  }
+  .tooltip-container:hover .tooltip-content {
+    transform: translateX(-50%) scale(1) !important;
+    bottom: 20px;
   }
 }
 

@@ -4,7 +4,7 @@
       <div class="row">
         <!-- Left: Text & Typewriter -->
         <div
-          class="col-6 title"
+          class="col-12 col-md-6 order-2 order-md-1 title"
           data-aos="zoom-in"
           data-aos-easing="linear"
           data-aos-duration="1000"
@@ -76,7 +76,7 @@
 
         <!-- Right: Hero Image -->
         <div
-          class="col-6"
+          class="col-12 col-md-6 order-1 order-md-2"
           data-aos="zoom-out"
           data-aos-easing="linear"
           data-aos-duration="1000"

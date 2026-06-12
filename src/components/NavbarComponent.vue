@@ -45,7 +45,7 @@
 </template>
 
 <script setup>
-import { ref, watch, computed } from 'vue'
+import { ref, watch, computed, onMounted, onUnmounted } from 'vue'
 
 const props = defineProps({
   isDarkMode: Boolean,
@@ -64,6 +64,20 @@ const navItems = [
 ]
 
 const activeIndex = ref(0)
+const isMobile = ref(false)
+
+function checkMobile() {
+  isMobile.value = window.innerWidth <= 992
+}
+
+onMounted(() => {
+  checkMobile()
+  window.addEventListener('resize', checkMobile)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('resize', checkMobile)
+})
 
 // Sync glider with activeSection prop
 watch(
@@ -74,12 +88,16 @@ watch(
   }
 )
 
-const gliderStyle = computed(() => ({
-  transform: `translateX(${activeIndex.value * 100}%)`,
-}))
+const gliderStyle = computed(() => {
+  if (isMobile.value) {
+    return { transform: `translateY(${activeIndex.value * 100}%)` }
+  }
+  return { transform: `translateX(${activeIndex.value * 100}%)` }
+})
 
 function handleNavClick(sectionId, index) {
   activeIndex.value = index
   emit('nav-click', sectionId)
 }
 </script>
+
