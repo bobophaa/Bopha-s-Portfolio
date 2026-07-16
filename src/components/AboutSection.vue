@@ -33,7 +33,8 @@
           data-aos-duration="2000"
         >
           <h3>My Professional Background</h3>
-          <span class="role">Frontend Developer</span>
+          <span class="role me-3">Fullstack Developer</span>
+    <span class="role">ux ui designer </span>
           <p>
             I am a dedicated Computer Science student and an aspiring Web Developer,
             passionate about crafting responsive, user-centric websites and exploring
@@ -53,8 +54,7 @@
           </div>
 
           <div class="buttons">
-            <a href="/assets/img/HingChanbopha's CV.pdf" class="btn primary">My CV</a>
-            <a href="#" class="btn secondary">My Certificates</a>
+            <a href="/assets/img/HingChanbopha's CV.pdf" class="btn primary w-50">My CV</a>
           </div>
         </div>
       </div>
