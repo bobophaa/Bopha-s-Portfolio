@@ -52,10 +52,10 @@
             <p><strong>Email:</strong> hingchanbopha4@gmail.com</p>
             <p><strong>Phone:</strong> +855 77 454 813</p>
           </div>
-
+<!-- 
           <div class="buttons">
             <a href="/assets/img/HingChanbopha's CV.pdf" class="btn primary w-50">My CV</a>
-          </div>
+          </div> -->
         </div>
       </div>
     </div>
