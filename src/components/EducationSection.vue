@@ -1,6 +1,6 @@
 <template>
   <section id="link4" class="education">
-    <div>
+    <div class="edu-container">
       <h2
         class="section-titlee"
         data-aos="flip-left"

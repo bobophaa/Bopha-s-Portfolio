@@ -1,6 +1,5 @@
 <template>
   <div :class="{ 'dark-mode': isDarkMode }">
-    <div id="vanta-bg"></div>
 
     <NavbarComponent
       :isDarkMode="isDarkMode"
@@ -12,8 +11,8 @@
     <HeroSection />
     <AboutSection />
     <SkillsSection />
-    <EducationSection />
     <ProjectsSection />
+    <EducationSection />
     <WhyHireSection />
     <FunFactsSection />
     <ContactSection />
@@ -37,49 +36,11 @@ import FooterComponent from "./components/FooterComponent.vue";
 const isDarkMode = ref(false);
 const activeSection = ref("link1");
 
-let vantaEffect = null;
 
-const VANTA_DARK = {
-  color: 0x818cf8, 
-  backgroundColor: 0x000000,
-};
-
-const VANTA_LIGHT = {
-  color: 0x4f46e5, 
-  backgroundColor: 0xf0f4ff, 
-};
-
-
-function initVanta(theme) {
-  if (vantaEffect) {
-    vantaEffect.destroy();
-    vantaEffect = null;
-  }
-
-  if (window.VANTA) {
-    vantaEffect = window.VANTA.NET({
-      el: "#vanta-bg",
-      mouseControls: true,
-      touchControls: true,
-      gyroControls: false,
-      minHeight: 200.0,
-      minWidth: 200.0,
-      scale: 1.0,
-      scaleMobile: 1.0,
-      maxDistance: 22.0,
-      spacing: 18.0,
-      points: 12.0,
-      color: theme.color,
-      backgroundColor: theme.backgroundColor,
-    });
-  }
-}
 
 function toggleDarkMode() {
   isDarkMode.value = !isDarkMode.value;
   document.body.classList.toggle("dark-mode", isDarkMode.value);
-
-  initVanta(isDarkMode.value ? VANTA_DARK : VANTA_LIGHT);
 }
 
 function handleNavClick(sectionId) {
@@ -107,7 +68,7 @@ onMounted(() => {
     }
   }
 
-  initVanta(VANTA_LIGHT);
+
 
   const sections = ["link1", "link2", "link3", "link4", "link6", "link5"];
   const observer = new IntersectionObserver(
