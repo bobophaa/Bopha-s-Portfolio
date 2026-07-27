@@ -1,8 +1,6 @@
 <template>
   <header class="site-header">
-
     <div class="header-inner">
-
       <!-- Mobile Hamburger -->
       <button
         class="navbar-toggler"
@@ -12,18 +10,12 @@
         <i class="bi bi-list"></i>
       </button>
 
-
       <!-- Logo -->
-      <p class="logo">
-        Portfolio | Bopha
-      </p>
-
+      <p class="logo">Portfolio | Bopha</p>
 
       <!-- Desktop Menu -->
       <nav class="desktop-menu">
-
         <div class="nav-links">
-
           <a
             v-for="item in navItems"
             :key="item.id"
@@ -32,373 +24,255 @@
             :class="{ active: activeSection === item.id }"
             @click="handleNavClick(item.id)"
           >
-
             <i :class="`bi ${item.icon}`"></i>
             {{ item.label }}
-
           </a>
-
         </div>
-
       </nav>
 
-
       <!-- Theme Button -->
-      <button
-        class="theme-toggle"
-        @click="$emit('toggle-dark-mode')"
-      >
-        <i 
-          :class="isDarkMode 
-          ? 'bi bi-sun-fill' 
-          : 'bi bi-moon-stars-fill'"
-        ></i>
+      <button class="theme-toggle" @click="$emit('toggle-dark-mode')">
+        <i :class="isDarkMode ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill'"></i>
       </button>
-
-
     </div>
 
-
-
     <!-- Mobile Menu -->
-    <div
-      class="mobile-menu"
-      v-show="menuOpen"
-    >
-
+    <div class="mobile-menu" v-show="menuOpen">
       <a
         v-for="item in navItems"
         :key="item.id"
         :href="`#${item.id}`"
         class="nav-link"
         :class="{ active: activeSection === item.id }"
-        @click="handleNavClick(item.id); menuOpen=false"
+        @click="
+          handleNavClick(item.id);
+          menuOpen = false;
+        "
       >
-
         <i :class="`bi ${item.icon}`"></i>
         {{ item.label }}
-
       </a>
-
     </div>
-
-
   </header>
 </template>
 
-
 <script setup>
+import { ref } from "vue";
 
-import { ref } from "vue"
-
-
-const menuOpen = ref(false)
-
+const menuOpen = ref(false);
 
 defineProps({
-  isDarkMode:Boolean,
-  activeSection:String
-})
+  isDarkMode: Boolean,
+  activeSection: String,
+});
 
+const emit = defineEmits(["toggle-dark-mode", "nav-click"]);
 
-const emit = defineEmits([
-  "toggle-dark-mode",
-  "nav-click"
-])
+const navItems = [
+  { id: "link1", icon: "bi-house-door-fill", label: "Home" },
 
+  { id: "link2", icon: "bi-person-circle", label: "About Me" },
 
-const navItems=[
+  { id: "link3", icon: "bi-layers-fill", label: "Skills" },
 
-{id:"link1",icon:"bi-house-door-fill",label:"Home"},
+  { id: "link6", icon: "bi-folder-fill", label: "Project" },
 
-{id:"link2",icon:"bi-person-circle",label:"About Me"},
+  { id: "link4", icon: "bi-mortarboard-fill", label: "Education" },
 
-{id:"link3",icon:"bi-layers-fill",label:"Skills"},
+  { id: "link5", icon: "bi-envelope-fill", label: "Contact Me" },
+];
 
-{id:"link6",icon:"bi-folder-fill",label:"Project"},
-
-{id:"link4",icon:"bi-mortarboard-fill",label:"Education"},
-
-{id:"link5",icon:"bi-envelope-fill",label:"Contact Me"}
-
-]
-
-
-function handleNavClick(sectionId){
-
- emit("nav-click",sectionId)
-
+function handleNavClick(sectionId) {
+  emit("nav-click", sectionId);
 }
-
-
 </script>
 
 <style scoped>
 /* HEADER */
 
-.site-header{
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
 
-position:fixed;
-top:0;
-left:0;
+  width: 100%;
 
-width:100%;
+  z-index: 1000;
 
-z-index:1000;
+  background: var(--nav-bg);
 
-background:var(--nav-bg);
-
-border-bottom:1px solid var(--border);
-
+  border-bottom: 1px solid var(--border);
 }
 
+.header-inner {
+  height: 72px;
 
+  max-width: 1240px;
 
-.header-inner{
+  margin: auto;
 
-height:72px;
+  padding: 0 20px;
 
-max-width:1240px;
+  display: flex;
 
-margin:auto;
+  align-items: center;
 
-padding:0 20px;
+  justify-content: space-between;
 
-display:flex;
-
-align-items:center;
-
-justify-content:space-between;
-
-gap:30px;
-
+  gap: 30px;
 }
 
+.logo {
+  margin: 0;
 
+  font-size: 1.2rem;
 
-.logo{
+  font-weight: 800;
 
-margin:0;
-
-font-size:1.2rem;
-
-font-weight:800;
-
-white-space:nowrap;
-
+  white-space: nowrap;
 }
-
-
 
 /* DESKTOP MENU */
 
-
-.desktop-menu{
-
-flex:1;
-
+.desktop-menu {
+  flex: 1;
 }
 
+.nav-links {
+  display: flex;
 
-.nav-links{
+  justify-content: center;
 
-display:flex;
+  align-items: center;
 
-justify-content:center;
-
-align-items:center;
-
-gap:6px;
-
+  gap: 6px;
 }
 
+.nav-link {
+  display: inline-flex;
 
+  align-items: center;
 
-.nav-link{
+  gap: 8px;
 
-display:inline-flex;
+  padding: 11px 20px;
 
-align-items:center;
+  border-radius: 100px;
 
-gap:8px;
+  font-size: 0.95rem;
 
-padding:11px 20px;
+  font-weight: 600;
 
-border-radius:100px;
+  color: color-mix(in srgb, var(--text) 65%, transparent);
 
-font-size:.95rem;
+  text-decoration: none;
 
-font-weight:600;
+  transition: 0.25s;
 
-color:color-mix(in srgb,var(--text) 65%,transparent);
-
-text-decoration:none;
-
-transition:.25s;
-
-white-space:nowrap;
-
+  white-space: nowrap;
 }
 
+.nav-link:hover {
+  background: rgba(79, 70, 229, 0.08);
 
-
-.nav-link:hover{
-
-background:rgba(79,70,229,.08);
-
-color:var(--primary);
-
+  color: var(--primary);
 }
 
+.nav-link.active {
+  background: var(--accent-gradient);
 
-
-.nav-link.active{
-
-background:var(--accent-gradient);
-
-color:white;
-
+  color: white;
 }
-
-
-
-
 
 /* THEME */
 
-.theme-toggle{
+.theme-toggle {
+  width: 46px;
 
-width:46px;
+  height: 46px;
 
-height:46px;
+  display: flex;
 
-display:flex;
+  align-items: center;
 
-align-items:center;
+  justify-content: center;
 
-justify-content:center;
+  background: var(--card-bg);
 
-background:var(--card-bg);
+  border: 1px solid var(--border);
 
-border:1px solid var(--border);
+  border-radius: 12px;
 
-border-radius:12px;
+  color: var(--primary);
 
-color:var(--primary);
+  font-size: 1.1rem;
 
-font-size:1.1rem;
-
-cursor:pointer;
-
+  cursor: pointer;
 }
-
-
-
-
 
 /* MOBILE BUTTON */
 
+.navbar-toggler {
+  display: none;
 
-.navbar-toggler{
+  border: none;
 
-display:none;
+  background: none;
 
-border:none;
+  font-size: 30px;
 
-background:none;
-
-font-size:30px;
-
-color:var(--text);
-
+  color: var(--text);
 }
-
-
 
 /* MOBILE MENU */
 
-
-.mobile-menu{
-
-display:none;
-
+.mobile-menu {
+  display: none;
 }
-
-
 
 /* MOBILE */
 
+@media (max-width: 991px) {
+  .header-inner {
+    height: 70px;
+  }
 
-@media(max-width:991px){
+  .navbar-toggler {
+    display: block;
+  }
 
+  .desktop-menu {
+    display: none;
+  }
 
-.header-inner{
+  .logo {
+    font-size: 1.05rem;
+  }
 
-height:70px;
+  .mobile-menu {
+    display: flex;
 
-}
+    flex-direction: column;
 
+    gap: 8px;
 
-.navbar-toggler{
+    padding: 15px 20px;
 
-display:block;
+    background: var(--nav-bg);
 
-}
+    border-top: 1px solid var(--border);
+  }
 
+  .mobile-menu .nav-link {
+    padding: 14px 18px;
 
-.desktop-menu{
+    border-radius: 12px;
+  }
 
-display:none;
+  .theme-toggle {
+    width: 42px;
 
-}
-
-
-.logo{
-
-font-size:1.05rem;
-
-}
-
-
-.mobile-menu{
-
-
-display:flex;
-
-flex-direction:column;
-
-gap:8px;
-
-padding:15px 20px;
-
-background:var(--nav-bg);
-
-border-top:1px solid var(--border);
-
-
-}
-
-
-.mobile-menu .nav-link{
-
-
-padding:14px 18px;
-
-border-radius:12px;
-
-
-}
-
-
-
-.theme-toggle{
-
-width:42px;
-
-height:42px;
-
-}
-
-
+    height: 42px;
+  }
 }
 </style>
