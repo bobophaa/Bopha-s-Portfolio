@@ -7,7 +7,7 @@
         data-aos-easing="ease-out-cubic"
         data-aos-duration="1300"
       >
-        <span>&lt;/My</span> Education &gt;
+    My  Education 
       </h2>
 
       <div class="edu-timeline">

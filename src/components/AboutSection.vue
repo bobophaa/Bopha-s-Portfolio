@@ -1,341 +1,370 @@
 <template>
   <section id="link2" class="about-section">
     <div class="container">
-      <!-- Header -->
-      <div
-        class="about-header"
-        data-aos="flip-left"
-        data-aos-easing="ease-out-cubic"
-        data-aos-duration="1300"
-      >
-        <h2 class="skills-title">About Me</h2>
-        <p class="subtitle">Let's connect and build something amazing.</p>
+
+      <!-- Section Label -->
+      <div class="section-label" data-aos="fade-up" data-aos-duration="800">
+        <span class="label-tag">About Me</span>
       </div>
 
-      <!-- Content Grid -->
-      <div class="about-content">
-        <!-- Left Column: Profile Card -->
-        <div class="about-card" data-aos="fade-right" data-aos-duration="1500">
-          <div class="avatar-image-wrapper">
+      <!-- Main Content -->
+      <div class="about-grid">
+
+        <!-- Left: Photo -->
+        <div class="photo-col" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="100">
+          <div class="photo-frame">
             <img
               src="/assets/img/telegram-cloud-photo-size-5-6300858147727412285-y.jpg"
-              alt="Hing Chanbopha Profile"
-              class="profile-avatar"
+              alt="Hing Chanbopha"
+              class="photo"
             />
           </div>
-
-          <!-- Fixed contrast for dark mode -->
-          <h3 class="name">Hing Chanbopha</h3>
-
-          <div class="roles">
-            <span class="role">Full-Stack Developer</span>
-            <span class="role">UI/UX Designer</span>
-          </div>
-
-          <div class="contact-mini">
-            <a href="mailto:hingchanbopha4@gmail.com" class="contact-item">
-              <i class="fa-solid fa-envelope"></i>
-              <span>hingchanbopha4@gmail.com</span>
-            </a>
-            <a href="tel:+85577454813" class="contact-item">
-              <i class="fa-solid fa-phone"></i>
-              <span>+855 77 454 813</span>
-            </a>
+          <div class="photo-badge">
+            <span class="badge-dot"></span>
+            Available for work
           </div>
         </div>
 
-        <!-- Right Column: Info & Expanded Grid -->
-        <div class="about-info" data-aos="fade-left" data-aos-duration="1500">
-          <h3 class="section-subtitle">My Professional Background</h3>
+        <!-- Right: Content -->
+        <div class="content-col" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
 
-          <p class="description">
-            I am a Computer Science student and Full-Stack Developer in
-            training, passionate about building responsive web applications,
-            clean interfaces, and modern digital experiences.
+          <h2 class="about-heading">Hing <span class="highlight">Chanbopha</span></h2>
+          <p class="about-bio">
+            A Computer Science student and Full-Stack Developer passionate about building
+            clean, responsive web applications and modern digital experiences.
           </p>
 
-          <!-- Quick Stats Counter Row -->
-          <div class="about-stats">
-            <div class="stat-box">
-              <span class="stat-number">CS</span>
-              <span class="stat-label">Student</span>
+          <!-- Info List -->
+          <ul class="info-list">
+            <li class="info-row">
+              <i class="fa-solid fa-graduation-cap info-icon"></i>
+              <span class="info-label">Education</span>
+              <span class="info-value">Computer Science</span>
+            </li>
+            <li class="info-row">
+              <i class="fa-solid fa-location-dot info-icon"></i>
+              <span class="info-label">Location</span>
+              <span class="info-value">Phnom Penh, Cambodia</span>
+            </li>
+            <li class="info-row">
+              <i class="fa-solid fa-code info-icon"></i>
+              <span class="info-label">Specialty</span>
+              <span class="info-value">Vue.js & Web Dev</span>
+            </li>
+            <li class="info-row">
+              <i class="fa-solid fa-envelope info-icon"></i>
+              <span class="info-label">Email</span>
+              <a href="mailto:hingchanbopha4@gmail.com" class="info-value info-link">hingchanbopha4@gmail.com</a>
+            </li>
+          </ul>
+
+          <!-- Stats -->
+          <div class="stats-row">
+            <div class="stat">
+              <span class="stat-num">10+</span>
+              <span class="stat-txt">Projects</span>
             </div>
-            <div class="stat-box">
-              <span class="stat-number">10+</span>
-              <span class="stat-label">Projects Built</span>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <span class="stat-num">CS</span>
+              <span class="stat-txt">Degree</span>
             </div>
-            <div class="stat-box">
-              <span class="stat-number">100%</span>
-              <span class="stat-label">Dedication</span>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <span class="stat-num">100%</span>
+              <span class="stat-txt">Dedicated</span>
             </div>
           </div>
 
-          <!-- Info Cards Grid to fill space -->
-          <div class="details-grid">
-            <div class="detail-card">
-              <div class="icon-wrapper">
-                <i class="fa-solid fa-graduation-cap"></i>
-              </div>
-              <div class="detail-text">
-                <strong class="detail-label">Education</strong>
-                <span class="detail-value">Computer Science</span>
-              </div>
-            </div>
-
-            <div class="detail-card">
-              <div class="icon-wrapper">
-                <i class="fa-solid fa-location-dot"></i>
-              </div>
-              <div class="detail-text">
-                <strong class="detail-label">Location</strong>
-                <span class="detail-value">Phnom Penh, Cambodia</span>
-              </div>
-            </div>
-
-            <div class="detail-card">
-              <div class="icon-wrapper">
-                <i class="fa-solid fa-code"></i>
-              </div>
-              <div class="detail-text">
-                <strong class="detail-label">Specialty</strong>
-                <span class="detail-value">Vue.js & Web Dev</span>
-              </div>
-            </div>
-
-            <div class="detail-card">
-              <div class="icon-wrapper">
-                <i class="fa-solid fa-briefcase"></i>
-              </div>
-              <div class="detail-text">
-                <strong class="detail-label">Status</strong>
-                <span class="detail-value">Available for Projects</span>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </div>
   </section>
 </template>
+
 <style scoped>
-.skills-title {
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  font-weight: 800;
-  color: var(--text);
-  letter-spacing: -0.5px;
-  margin: 0 0 10px;
-}
-
+/* ─── Section ─────────────────────────────────────── */
 .about-section {
-  padding: 80px 0;
+  padding: 100px 0 80px;
 }
 
-.about-header {
+/* ─── Label ───────────────────────────────────────── */
+.section-label {
+  margin-bottom: 48px;
   text-align: center;
-  margin-bottom: 50px;
 }
 
-/* 2-Column Responsive Grid Layout */
-.about-content {
+.label-tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--primary);
+  background: rgba(79, 70, 229, 0.08);
+  border: 1px solid rgba(79, 70, 229, 0.18);
+  padding: 6px 18px;
+  border-radius: 100px;
+}
+
+body.dark-mode .label-tag {
+  background: rgba(129, 140, 248, 0.1);
+  border-color: rgba(129, 140, 248, 0.25);
+  color: var(--primary);
+}
+
+/* ─── Grid ────────────────────────────────────────── */
+.about-grid {
   display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 32px;
-  align-items: stretch;
+  grid-template-columns: 300px 1fr;
+  gap: 64px;
+  align-items: center;
 }
-/* ... Previous general styles (.about-section, .about-content grid, etc.) ... */
 
-/* Updated Identity Card Styling for Image */
-.about-card {
-  background: #ffffff;
-  border-radius: 16px;
-  padding: 32px 24px;
+/* ─── Photo Column ────────────────────────────────── */
+.photo-col {
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  gap: 16px;
 }
 
-/* 
- * Container for the image. Uses padding and background
- * to create a gradient border effect around your photo.
- */
-.avatar-image-wrapper {
-  width: 100px; /* Adjust size as needed */
-  height: 100px;
-  border-radius: 50%;
-
-  /* Gradient Border Effect */
-  background: linear-gradient(135deg, #4f46e5, #06b6d4);
-  padding: 4px; /* Thin border width */
-
-  margin-bottom: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  /* Adds depth */
-  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2);
+.photo-frame {
+  width: 240px;
+  height: 240px;
+  border-radius: 24px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(79, 70, 229, 0.12);
 }
 
-/* Ensure the image is perfectly round and covers the area */
-.profile-avatar {
+.photo {
   width: 100%;
   height: 100%;
-  border-radius: 50%;
-  object-fit: cover; /* Crucial for preventing distortion */
-  border: 2px solid #ffffff; /* Inner white border */
+  object-fit: cover;
+  display: block;
 }
 
-/* ... Remaining previous styles (.name, .roles, .about-info, details-grid, @media queries) ... */
-/* Modern Initials Badge to replace standard image */
-.avatar-badge {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #4f46e5, #06b6d4);
-  color: #ffffff;
-  display: flex;
+.photo-badge {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin-bottom: 20px;
-}
-
-.about-card .name {
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-
-.about-card .tagline {
-  color: #6b7280;
-  font-size: 0.95rem;
-  margin-bottom: 16px;
-}
-
-.roles {
-  display: flex;
-  flex-wrap: wrap;
   gap: 8px;
-  justify-content: center;
-  margin-bottom: 24px;
-}
-
-.role {
-  background-color: rgba(79, 70, 229, 0.1);
-  color: #4f46e5;
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 600;
+  color: var(--text-gray);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: 100px;
 }
 
-.contact-mini {
-  width: 100%;
+body.dark-mode .photo-badge {
+  background: var(--card-bg);
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+  animation: pulse 2s ease infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2); }
+  50%       { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.08); }
+}
+
+/* ─── Content Column ──────────────────────────────── */
+.content-col {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-top: auto;
-  padding-top: 20px;
-  border-top: 1px solid #f3f4f6;
+  gap: 28px;
 }
 
-.contact-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #4b5563;
-  font-size: 0.9rem;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.contact-item:hover {
-  color: #4f46e5;
-}
-
-/* Right Side - Info Section */
-.about-info {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.section-subtitle {
-  font-size: 1.75rem;
-  font-weight: 700;
-  margin-bottom: 16px;
-}
-
-.description {
-  color: #4b5563;
-  font-size: 1.05rem;
-  line-height: 1.6;
-  margin-bottom: 32px;
-}
-
-/* Grid for Details items */
-.details-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  list-style: none;
-  padding: 0;
+.about-heading {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.15;
   margin: 0;
 }
 
-.detail-card {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 16px;
-  background: #f9fafb;
-  border-radius: 12px;
+.highlight {
+  background: var(--accent-light);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-.icon-wrapper {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #4f46e5;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+.about-bio {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text-gray);
+  margin: 0;
+  max-width: 480px;
 }
 
-.detail-text {
+/* ─── Info List ───────────────────────────────────── */
+.info-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
   display: flex;
   flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
 }
 
-.detail-label {
-  font-size: 0.8rem;
-  color: #6b7280;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s ease;
 }
 
-.detail-value {
-  font-weight: 600;
-  color: #111827;
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-row:hover {
+  background: rgba(79, 70, 229, 0.03);
+}
+
+body.dark-mode .info-row {
+  background: var(--card-bg);
+}
+
+body.dark-mode .info-row:hover {
+  background: rgba(129, 140, 248, 0.05);
+}
+
+.info-icon {
   font-size: 0.95rem;
+  color: var(--primary);
+  width: 18px;
+  text-align: center;
+  flex-shrink: 0;
 }
 
-/* Responsive Layout Adjustments */
-@media (max-width: 992px) {
-  .about-content {
+.info-label {
+  font-size: 0.82rem;
+  color: var(--text-gray);
+  min-width: 80px;
+  flex-shrink: 0;
+}
+
+.info-value {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.info-link {
+  color: var(--primary);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.info-link:hover {
+  opacity: 0.75;
+}
+
+/* ─── Stats Row ───────────────────────────────────── */
+.stats-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-num {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1;
+}
+
+.stat-txt {
+  font-size: 0.78rem;
+  color: var(--text-gray);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 36px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+/* ─── Responsive ──────────────────────────────────── */
+@media (max-width: 900px) {
+  .about-grid {
     grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .photo-col {
+    flex-direction: row;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .photo-frame {
+    width: 110px;
+    height: 110px;
+    border-radius: 16px;
+    flex-shrink: 0;
+  }
+
+  .photo-badge {
+    display: none;
   }
 }
 
 @media (max-width: 576px) {
-  .details-grid {
-    grid-template-columns: 1fr;
+  .about-section {
+    padding: 70px 0 60px;
+  }
+
+  .photo-col {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .photo-frame {
+    width: 160px;
+    height: 160px;
+  }
+
+  .photo-badge {
+    display: inline-flex;
+  }
+
+  .stats-row {
+    gap: 16px;
+  }
+
+  .stat-num {
+    font-size: 1.3rem;
+  }
+
+  .about-bio {
+    font-size: 0.97rem;
   }
 }
 </style>
